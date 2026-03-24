@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Adoptive parent: shows as "adoptive father" / "adoptive mother" in social tab -->
+  <PawnRelationDef>
+    <defName>Adoption_AdoptiveParent</defName>
+    <workerClass>Adoption.PawnRelationWorker_AdoptiveParent</workerClass>
+    <label>adoptive father</label>
+    <labelFemale>adoptive mother</labelFemale>
+    <importance>190</importance>
+    <opinionOffset>25</opinionOffset>
+    <generationChanceFactor>0</generationChanceFactor>
+    <implied>false</implied>
+    <familyByBloodRelation>false</familyByBloodRelation>
+  </PawnRelationDef>
+
+  <!-- Adoptive child: shows as "adopted son" / "adopted daughter" in social tab -->
+  <PawnRelationDef>
+    <defName>Adoption_AdoptiveChild</defName>
+    <workerClass>Adoption.PawnRelationWorker_AdoptiveChild</workerClass>
+    <label>adopted son</label>
+    <labelFemale>adopted daughter</labelFemale>
+    <importance>185</importance>
+    <opinionOffset>25</opinionOffset>
+    <generationChanceFactor>0</generationChanceFactor>
+    <implied>false</implied>
+    <familyByBloodRelation>false</familyByBloodRelation>
+  </PawnRelationDef>
+</Defs>

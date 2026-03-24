@@ -41,9 +41,11 @@ namespace Adoption
                 return false;
             }
 
-            // Already a parent of this child
+            // Already a parent of this child (biological or adoptive)
+            PawnRelationDef adoptiveParentDef = DefDatabase<PawnRelationDef>.GetNamedSilentFail("Adoption_AdoptiveParent");
             if (child.relations.DirectRelations.Any(r =>
-                r.def == PawnRelationDefOf.Parent && r.otherPawn == adopter))
+                (r.def == PawnRelationDefOf.Parent || r.def == adoptiveParentDef)
+                && r.otherPawn == adopter))
             {
                 reason = "Already a parent";
                 return false;
@@ -56,7 +58,7 @@ namespace Adoption
             {
                 // For regular adoption: child must have no living parent in the colony
                 bool hasLivingParentInColony = child.relations.DirectRelations.Any(r =>
-                    r.def == PawnRelationDefOf.Parent
+                    (r.def == PawnRelationDefOf.Parent || r.def == adoptiveParentDef)
                     && r.otherPawn != null
                     && !r.otherPawn.Dead
                     && r.otherPawn.Faction == Faction.OfPlayer);
@@ -109,8 +111,9 @@ namespace Adoption
         {
             bool isStepParent = IsStepParentScenario(adopter, child);
 
-            // Create parent relation
-            child.relations.AddDirectRelation(PawnRelationDefOf.Parent, adopter);
+            // Create adoptive parent relation (stored on the child)
+            PawnRelationDef adoptiveParent = DefDatabase<PawnRelationDef>.GetNamed("Adoption_AdoptiveParent");
+            child.relations.AddDirectRelation(adoptiveParent, adopter);
 
             // Mood boosts
             ThoughtDef adoptedThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("Adoption_Adopted");
