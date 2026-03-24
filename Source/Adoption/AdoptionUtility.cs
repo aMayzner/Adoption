@@ -95,7 +95,7 @@ namespace Adoption
 
         public static bool IsStepParentScenario(Pawn adopter, Pawn child)
         {
-            // Check if adopter's partner is already the child's parent
+            // Check if adopter's partner is the child's ONLY living parent in the colony
             Pawn partner = adopter.relations.GetFirstDirectRelationPawn(PawnRelationDefOf.Spouse)
                 ?? adopter.relations.GetFirstDirectRelationPawn(PawnRelationDefOf.Lover)
                 ?? adopter.relations.GetFirstDirectRelationPawn(PawnRelationDefOf.Fiance);
@@ -103,8 +103,24 @@ namespace Adoption
             if (partner == null)
                 return false;
 
-            return child.relations.DirectRelations.Any(r =>
-                r.def == PawnRelationDefOf.Parent && r.otherPawn == partner);
+            PawnRelationDef adoptiveParentDef = DefDatabase<PawnRelationDef>.GetNamedSilentFail("Adoption_AdoptiveParent");
+
+            // Partner must be a parent of this child
+            bool partnerIsParent = child.relations.DirectRelations.Any(r =>
+                (r.def == PawnRelationDefOf.Parent || r.def == adoptiveParentDef)
+                && r.otherPawn == partner);
+
+            if (!partnerIsParent)
+                return false;
+
+            // Partner must be the ONLY living parent in the colony
+            int livingParentsInColony = child.relations.DirectRelations.Count(r =>
+                (r.def == PawnRelationDefOf.Parent || r.def == adoptiveParentDef)
+                && r.otherPawn != null
+                && !r.otherPawn.Dead
+                && r.otherPawn.Faction == Faction.OfPlayer);
+
+            return livingParentsInColony == 1;
         }
 
         public static void DoAdoption(Pawn adopter, Pawn child)
