@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Adopter mood boost -->
+  <ThoughtDef>
+    <defName>Adoption_Adopted</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>adopted a child</label>
+        <description>I adopted a child. I'm a parent now. It feels right.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Child mood boost -->
+  <ThoughtDef>
+    <defName>Adoption_AdoptedChild</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>I've been adopted</label>
+        <description>Someone chose me. I have a parent again. I belong somewhere.</description>
+        <baseMoodEffect>15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Permanent social bond between adoptive parent and child -->
+  <ThoughtDef>
+    <defName>Adoption_ParentBond</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>3600</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>adoptive family</label>
+        <description>We chose to be family. That means something.</description>
+        <baseOpinionOffset>30</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

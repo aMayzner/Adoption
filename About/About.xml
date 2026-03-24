@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Adoption</name>
+  <author>Anna</author>
+  <url>https://github.com/aMayzner/Adoption</url>
+  <supportedVersions>
+    <li>1.5</li>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>ludeon.rimworld</packageId>
+      <displayName>RimWorld</displayName>
+    </li>
+    <li>
+      <packageId>ludeon.rimworld.biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>ludeon.rimworld</li>
+    <li>ludeon.rimworld.biotech</li>
+  </loadAfter>
+  <packageId>anna.adoption</packageId>
+  <description>Adopt parentless children in your colony. Colonists can become adoptive parents through a social interaction.
+
+- Adopt a parentless child if you have high enough opinion of them
+- Become a step-parent if your partner is already the child's parent
+- Very young children (under 5) are easier to adopt
+- Both parent and child get mood boosts
+- Works great with the War Orphans mod</description>
+</ModMetaData>
